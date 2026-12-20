@@ -1,0 +1,357 @@
+<roblox version="4"><Meta name="ExplicitAutoJoints">true</Meta><Item class="Model" referent="0"><Properties><CoordinateFrame name="ModelMeshCFrame"><X>0</X><Y>0</Y><Z>48</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><Vector3 name="ModelMeshSize"><X>0</X><Y>0</Y><Z>0</Z></Vector3><bool name="NeedsPivotMigration">false</bool><Ref name="PrimaryPart">1</Ref><float name="ScaleFactor">1</float><OptionalCoordinateFrame name="WorldPivotData"><CFrame><X>-19.5</X><Y>2.5</Y><Z>3</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CFrame></OptionalCoordinateFrame><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[A-1]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="Script" referent="2"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+-- [FilteringEnabled] Server Scripts are IMPOSSIBLE to save]]></ProtectedString><bool name="Disabled">true</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[Transform]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="TextBox" referent="3"><Properties><bool name="ClearTextOnFocus">false</bool><Font name="FontFace"><Family><url><![CDATA[rbxasset://fonts/families/Inconsolata.json]]></url></Family><Weight>400</Weight><Style>Normal</Style></Font><bool name="MultiLine">true</bool><Color3 name="PlaceholderColor3"><R>0.6980392336845398</R><G>0.6980392336845398</G><B>0.6980392336845398</B></Color3><bool name="RichText">true</bool><bool name="ShowNativeInput">false</bool><string name="Text"><![CDATA[local guy = script.Parent.RushNew
+local bigguy = script.Parent
+
+game:GetService("TweenService"):Create(script.Parent.RushNew.PlaySound,TweenInfo.new(1,Enum.EasingStyle.Sine),{PlaybackSpeed=0.06}):Play()
+game:GetService("TweenService"):Create(script.Parent.RushNew.Laugh,TweenInfo.new(1,Enum.EasingStyle.Sine),{PlaybackSpeed=1}):Play()
+game:GetService("TweenService"):Create(script.Parent.RushNew.Speed,TweenInfo.new(1,Enum.EasingStyle.Sine),{Value=0.34}):Play()
+game:GetService("TweenService"):Create(script.Parent.RushNew.PointLight,TweenInfo.new(1,Enum.EasingStyle.Sine),{Brightness=20}):Play()
+game:GetService("TweenService"):Create(script.Parent.RushNew.PointLight,TweenInfo.new(1,Enum.EasingStyle.Sine),{Range=18}):Play()
+script.Parent.RushNew.MonsterGui.Image1.UIGradient.Enabled = true
+wait(3)
+guy.Rings.ParticleEmitter1.Enabled = false
+guy.Rings.red.Enabled = true
+guy.Rings.yellow.Enabled = true
+guy.Rings.green.Enabled = true
+guy.Rings.cyan.Enabled = true
+guy.Rings.pink.Enabled = true
+guy.Rings.blue.Enabled = true
+guy.Rings.orange.Enabled = true
+guy.PlaySound.PlaybackSpeed = 0.15
+guy.Laugh.PlaybackSpeed = 1.5
+script.Parent.RushNew["Boom Hit"]:Play()
+guy.PointLight.color.Enabled = true
+guy.MonsterGui.Image1.Visible = false
+guy.MonsterGui.Image2.Visible = true
+guy.Speed.Value = 1.87
+
+]]></string><Color3 name="TextColor3"><R>0</R><G>0</G><B>0</B></Color3><float name="TextSize">14</float><token name="TextXAlignment">0</token><token name="TextYAlignment">0</token><token name="AutomaticSize">3</token><Color3 name="BackgroundColor3"><R>1</R><G>1</G><B>1</B></Color3><Color3 name="BorderColor3"><R>1</R><G>0.6666666865348816</G><B>0</B></Color3><token name="BorderMode">2</token><int name="BorderSizePixel">0</int><int name="LayoutOrder">2</int><UDim2 name="Position"><XS>0</XS><XO>52</XO><YS>0</YS><YO>0</YO></UDim2><token name="Sink">1</token><UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2><int name="ZIndex">4</int><bool name="AutoLocalize">false</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_CodeTextBox]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="ObjectValue" referent="4"><Properties><Ref name="Value">3</Ref><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SaveChangesTo]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="LocalScript" referent="5"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+if not _G.DynamicThumb then
+	local StudioLiteFolder = game:GetService("ReplicatedStorage"):WaitForChild("StudioLiteFolder")
+	local v_u_1 = require(StudioLiteFolder:WaitForChild("ColorizeSourceModule"))
+	script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	script.Parent.Focused:Connect(function()
+		script.Parent.Text = script.Parent.ContentText
+		script.Parent.CursorPosition = 0
+	end)
+	script.Parent.FocusLost:Connect(function()
+		-- upvalues: (copy) v_u_1
+		task.wait()
+		script.Parent:WaitForChild("SaveChangesTo").Value.Text = script.Parent.ContentText
+		script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	end)
+end]]></ProtectedString><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_ColorizeAndEditLocal]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item></Item><Item class="Part" referent="1"><Properties><token name="shape">1</token><token name="formFactorRaw">1</token><bool name="Anchored">true</bool><token name="BottomSurface">0</token><CoordinateFrame name="CFrame"><X>-19.5</X><Y>2.5</Y><Z>3</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><bool name="CanCollide">false</bool><Color3uint8 name="Color3uint8">4288914085</Color3uint8><PhysicalProperties name="CustomPhysicalProperties"><CustomPhysics>true</CustomPhysics><Density>0</Density><Friction>0</Friction><Elasticity>0</Elasticity><FrictionWeight>0</FrictionWeight><ElasticityWeight>0</ElasticityWeight><AcousticAbsorption>0</AcousticAbsorption></PhysicalProperties><string name="MaterialVariantSerialized"></string><token name="TopSurface">0</token><float name="Transparency">1</float><Vector3 name="size"><X>5</X><Y>5</Y><Z>5</Z></Vector3><BinaryString name="AttributesSerialize">AgAAAAsAAABTTF9BbmNob3JlZAMADQAAAFNMX0NhbkNvbGxpZGUDAQ==</BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[RushNew]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="BoolValue" referent="6"><Properties><bool name="Value">true</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[IsRebounding]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="Humanoid" referent="7"><Properties><float name="Health_XML">100</float><Vector3 name="InternalBodyScale"><X>1</X><Y>1</Y><Z>1</Z></Vector3><float name="InternalHeadScale">1</float><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="PointLight" referent="8"><Properties><float name="Range">40</float><float name="Brightness">2</float><Color3 name="Color"><R>0.4588235318660736</R><G>0.4588235318660736</G><B>0.4588235318660736</B></Color3><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[PointLight2]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="PointLight" referent="9"><Properties><float name="Range">10</float><float name="Brightness">20</float><Color3 name="Color"><R>0.4588235318660736</R><G>0.4588235318660736</G><B>0.4588235318660736</B></Color3><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="Script" referent="10"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+-- [FilteringEnabled] Server Scripts are IMPOSSIBLE to save]]></ProtectedString><bool name="Disabled">true</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[color]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="TextBox" referent="11"><Properties><bool name="ClearTextOnFocus">false</bool><Font name="FontFace"><Family><url><![CDATA[rbxasset://fonts/families/Inconsolata.json]]></url></Family><Weight>400</Weight><Style>Normal</Style></Font><bool name="MultiLine">true</bool><Color3 name="PlaceholderColor3"><R>0.6980392336845398</R><G>0.6980392336845398</G><B>0.6980392336845398</B></Color3><bool name="RichText">true</bool><bool name="ShowNativeInput">false</bool><string name="Text"><![CDATA[b = script.Parent
+x = 0
+
+while true do
+
+    b.Color = Color3.fromHSV(x,1,1)
+    x = x + 1/255
+    if x >= 1 then
+        x = 0
+    end
+    wait()
+end
+]]></string><Color3 name="TextColor3"><R>0</R><G>0</G><B>0</B></Color3><float name="TextSize">14</float><token name="TextXAlignment">0</token><token name="TextYAlignment">0</token><token name="AutomaticSize">3</token><Color3 name="BackgroundColor3"><R>1</R><G>1</G><B>1</B></Color3><Color3 name="BorderColor3"><R>1</R><G>0.6666666865348816</G><B>0</B></Color3><token name="BorderMode">2</token><int name="BorderSizePixel">0</int><int name="LayoutOrder">2</int><UDim2 name="Position"><XS>0</XS><XO>52</XO><YS>0</YS><YO>0</YO></UDim2><token name="Sink">1</token><UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2><int name="ZIndex">4</int><bool name="AutoLocalize">false</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_CodeTextBox]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="ObjectValue" referent="12"><Properties><Ref name="Value">11</Ref><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SaveChangesTo]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="LocalScript" referent="13"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+if not _G.DynamicThumb then
+	local StudioLiteFolder = game:GetService("ReplicatedStorage"):WaitForChild("StudioLiteFolder")
+	local v_u_1 = require(StudioLiteFolder:WaitForChild("ColorizeSourceModule"))
+	script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	script.Parent.Focused:Connect(function()
+		script.Parent.Text = script.Parent.ContentText
+		script.Parent.CursorPosition = 0
+	end)
+	script.Parent.FocusLost:Connect(function()
+		-- upvalues: (copy) v_u_1
+		task.wait()
+		script.Parent:WaitForChild("SaveChangesTo").Value.Text = script.Parent.ContentText
+		script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	end)
+end]]></ProtectedString><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_ColorizeAndEditLocal]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item></Item></Item><Item class="Script" referent="14"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+-- [FilteringEnabled] Server Scripts are IMPOSSIBLE to save]]></ProtectedString><bool name="Disabled">true</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[color]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="TextBox" referent="15"><Properties><bool name="ClearTextOnFocus">false</bool><Font name="FontFace"><Family><url><![CDATA[rbxasset://fonts/families/Inconsolata.json]]></url></Family><Weight>400</Weight><Style>Normal</Style></Font><bool name="MultiLine">true</bool><Color3 name="PlaceholderColor3"><R>0.6980392336845398</R><G>0.6980392336845398</G><B>0.6980392336845398</B></Color3><bool name="RichText">true</bool><bool name="ShowNativeInput">false</bool><string name="Text"><![CDATA[b = script.Parent
+x = 0
+
+while true do
+
+    b.Color = Color3.fromHSV(x,1,1)
+    x = x + 1/255
+    if x >= 1 then
+        x = 0
+    end
+    wait()
+end
+]]></string><Color3 name="TextColor3"><R>0</R><G>0</G><B>0</B></Color3><float name="TextSize">14</float><token name="TextXAlignment">0</token><token name="TextYAlignment">0</token><token name="AutomaticSize">3</token><Color3 name="BackgroundColor3"><R>1</R><G>1</G><B>1</B></Color3><Color3 name="BorderColor3"><R>1</R><G>0.6666666865348816</G><B>0</B></Color3><token name="BorderMode">2</token><int name="BorderSizePixel">0</int><int name="LayoutOrder">2</int><UDim2 name="Position"><XS>0</XS><XO>52</XO><YS>0</YS><YO>0</YO></UDim2><token name="Sink">1</token><UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2><int name="ZIndex">4</int><bool name="AutoLocalize">false</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_CodeTextBox]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="ObjectValue" referent="16"><Properties><Ref name="Value">15</Ref><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SaveChangesTo]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="LocalScript" referent="17"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+if not _G.DynamicThumb then
+	local StudioLiteFolder = game:GetService("ReplicatedStorage"):WaitForChild("StudioLiteFolder")
+	local v_u_1 = require(StudioLiteFolder:WaitForChild("ColorizeSourceModule"))
+	script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	script.Parent.Focused:Connect(function()
+		script.Parent.Text = script.Parent.ContentText
+		script.Parent.CursorPosition = 0
+	end)
+	script.Parent.FocusLost:Connect(function()
+		-- upvalues: (copy) v_u_1
+		task.wait()
+		script.Parent:WaitForChild("SaveChangesTo").Value.Text = script.Parent.ContentText
+		script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	end)
+end]]></ProtectedString><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_ColorizeAndEditLocal]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item></Item></Item><Item class="BillboardGui" referent="18"><Properties><bool name="Active">true</bool><float name="Brightness">3</float><bool name="ClipsDescendants">true</bool><Vector3 name="ExtentsOffsetWorldSpace"><X>-0.04414466395974159</X><Y>0.05081283673644066</Y><Z>-0.0004897305043414235</Z></Vector3><UDim2 name="Size"><XS>12</XS><XO>0</XO><YS>12</YS><YO>0</YO></UDim2><Vector3 name="StudsOffset"><X>0</X><Y>3</Y><Z>0</Z></Vector3><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[MonsterGui]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="NumberValue" referent="19"><Properties><double name="Value">0.765</double><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[Speed]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="PointLight" referent="20"><Properties><float name="Range">10</float><float name="Brightness">20</float><Color3 name="Color"><R>0.4588235318660736</R><G>0.4588235318660736</G><B>0.4588235318660736</B></Color3><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="PointLight" referent="21"><Properties><float name="Range">10</float><float name="Brightness">20</float><Color3 name="Color"><R>0.4588235318660736</R><G>0.4588235318660736</G><B>0.4588235318660736</B></Color3><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="Script" referent="22"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+-- [FilteringEnabled] Server Scripts are IMPOSSIBLE to save]]></ProtectedString><bool name="Disabled">true</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[color]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="TextBox" referent="23"><Properties><bool name="ClearTextOnFocus">false</bool><Font name="FontFace"><Family><url><![CDATA[rbxasset://fonts/families/Inconsolata.json]]></url></Family><Weight>400</Weight><Style>Normal</Style></Font><bool name="MultiLine">true</bool><Color3 name="PlaceholderColor3"><R>0.6980392336845398</R><G>0.6980392336845398</G><B>0.6980392336845398</B></Color3><bool name="RichText">true</bool><bool name="ShowNativeInput">false</bool><string name="Text"><![CDATA[b = script.Parent
+x = 0
+
+while true do
+
+    b.Color = Color3.fromHSV(x,1,1)
+    x = x + 1/255
+    if x >= 1 then
+        x = 0
+    end
+    wait()
+end
+]]></string><Color3 name="TextColor3"><R>0</R><G>0</G><B>0</B></Color3><float name="TextSize">14</float><token name="TextXAlignment">0</token><token name="TextYAlignment">0</token><token name="AutomaticSize">3</token><Color3 name="BackgroundColor3"><R>1</R><G>1</G><B>1</B></Color3><Color3 name="BorderColor3"><R>1</R><G>0.6666666865348816</G><B>0</B></Color3><token name="BorderMode">2</token><int name="BorderSizePixel">0</int><int name="LayoutOrder">2</int><UDim2 name="Position"><XS>0</XS><XO>52</XO><YS>0</YS><YO>0</YO></UDim2><token name="Sink">1</token><UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2><int name="ZIndex">4</int><bool name="AutoLocalize">false</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_CodeTextBox]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="ObjectValue" referent="24"><Properties><Ref name="Value">23</Ref><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SaveChangesTo]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="LocalScript" referent="25"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+if not _G.DynamicThumb then
+	local StudioLiteFolder = game:GetService("ReplicatedStorage"):WaitForChild("StudioLiteFolder")
+	local v_u_1 = require(StudioLiteFolder:WaitForChild("ColorizeSourceModule"))
+	script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	script.Parent.Focused:Connect(function()
+		script.Parent.Text = script.Parent.ContentText
+		script.Parent.CursorPosition = 0
+	end)
+	script.Parent.FocusLost:Connect(function()
+		-- upvalues: (copy) v_u_1
+		task.wait()
+		script.Parent:WaitForChild("SaveChangesTo").Value.Text = script.Parent.ContentText
+		script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	end)
+end]]></ProtectedString><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_ColorizeAndEditLocal]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item></Item></Item><Item class="Script" referent="26"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+-- [FilteringEnabled] Server Scripts are IMPOSSIBLE to save]]></ProtectedString><bool name="Disabled">true</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[color]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="TextBox" referent="27"><Properties><bool name="ClearTextOnFocus">false</bool><Font name="FontFace"><Family><url><![CDATA[rbxasset://fonts/families/Inconsolata.json]]></url></Family><Weight>400</Weight><Style>Normal</Style></Font><bool name="MultiLine">true</bool><Color3 name="PlaceholderColor3"><R>0.6980392336845398</R><G>0.6980392336845398</G><B>0.6980392336845398</B></Color3><bool name="RichText">true</bool><bool name="ShowNativeInput">false</bool><string name="Text"><![CDATA[b = script.Parent
+x = 0
+
+while true do
+
+    b.Color = Color3.fromHSV(x,1,1)
+    x = x + 1/255
+    if x >= 1 then
+        x = 0
+    end
+    wait()
+end
+]]></string><Color3 name="TextColor3"><R>0</R><G>0</G><B>0</B></Color3><float name="TextSize">14</float><token name="TextXAlignment">0</token><token name="TextYAlignment">0</token><token name="AutomaticSize">3</token><Color3 name="BackgroundColor3"><R>1</R><G>1</G><B>1</B></Color3><Color3 name="BorderColor3"><R>1</R><G>0.6666666865348816</G><B>0</B></Color3><token name="BorderMode">2</token><int name="BorderSizePixel">0</int><int name="LayoutOrder">2</int><UDim2 name="Position"><XS>0</XS><XO>52</XO><YS>0</YS><YO>0</YO></UDim2><token name="Sink">1</token><UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2><int name="ZIndex">4</int><bool name="AutoLocalize">false</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_CodeTextBox]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="ObjectValue" referent="28"><Properties><Ref name="Value">27</Ref><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SaveChangesTo]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="LocalScript" referent="29"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+if not _G.DynamicThumb then
+	local StudioLiteFolder = game:GetService("ReplicatedStorage"):WaitForChild("StudioLiteFolder")
+	local v_u_1 = require(StudioLiteFolder:WaitForChild("ColorizeSourceModule"))
+	script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	script.Parent.Focused:Connect(function()
+		script.Parent.Text = script.Parent.ContentText
+		script.Parent.CursorPosition = 0
+	end)
+	script.Parent.FocusLost:Connect(function()
+		-- upvalues: (copy) v_u_1
+		task.wait()
+		script.Parent:WaitForChild("SaveChangesTo").Value.Text = script.Parent.ContentText
+		script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	end)
+end]]></ProtectedString><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_ColorizeAndEditLocal]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item></Item></Item><Item class="Sound" referent="30"><Properties><Content name="AudioContent"><uri><![CDATA[rbxassetid://9114011733]]></uri></Content><bool name="Looped">true</bool><float name="PlaybackSpeed">2</float><bool name="Playing">true</bool><Content name="SoundId"><url><![CDATA[rbxassetid://9114011733]]></url></Content><double name="TimePosition">0.764</double><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[Laugh]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="DistortionSoundEffect" referent="31"><Properties><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="PitchShiftSoundEffect" referent="32"><Properties><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item><Item class="Sound" referent="33"><Properties><Content name="AudioContent"><uri><![CDATA[rbxassetid://1843115730]]></uri></Content><float name="PlaybackSpeed">1.100000023841858</float><Content name="SoundId"><url><![CDATA[rbxassetid://1843115730]]></url></Content><float name="Volume">2</float><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[Boom Hit]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="DistortionSoundEffect" referent="34"><Properties><float name="Level">0.6600000262260437</float><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="EqualizerSoundEffect" referent="35"><Properties><float name="HighGain">9.100000381469727</float><float name="LowGain">10</float><float name="MidGain">10</float><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item><Item class="Script" referent="36"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+-- [FilteringEnabled] Server Scripts are IMPOSSIBLE to save]]></ProtectedString><bool name="Disabled">true</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[Move]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="TextBox" referent="37"><Properties><bool name="ClearTextOnFocus">false</bool><Font name="FontFace"><Family><url><![CDATA[rbxasset://fonts/families/Inconsolata.json]]></url></Family><Weight>400</Weight><Style>Normal</Style></Font><bool name="MultiLine">true</bool><Color3 name="PlaceholderColor3"><R>0.6980392336845398</R><G>0.6980392336845398</G><B>0.6980392336845398</B></Color3><bool name="RichText">true</bool><bool name="ShowNativeInput">false</bool><string name="Text"><![CDATA[while task.wait() do
+	if script.Parent.IsRebounding.Value == true then
+		script.Parent.Pos.Value = script.Parent.Pos.Value + script.Parent.Speed.Value
+	end
+	if script.Parent.IsRebounding.Value == false then
+		script.Parent.Pos.Value = script.Parent.Pos.Value - script.Parent.Speed.Value
+	end
+	
+	if script.Parent.AimScript.ZState.Value == "MoveRight" then
+		script.Parent.PosZ.Value = script.Parent.PosZ.Value + script.Parent.Speed.Value
+	end
+	if script.Parent.AimScript.ZState.Value == "MoveLeft" then
+		script.Parent.PosZ.Value = script.Parent.PosZ.Value - script.Parent.Speed.Value
+	end
+	
+	if script.Parent.AimScript.YState.Value == "MoveUp" then
+		script.Parent.PosY.Value = script.Parent.PosY.Value + script.Parent.Speed.Value
+	end
+	if script.Parent.AimScript.YState.Value == "MoveDown" then
+		script.Parent.PosY.Value = script.Parent.PosY.Value - script.Parent.Speed.Value
+	end
+end]]></string><Color3 name="TextColor3"><R>0</R><G>0</G><B>0</B></Color3><float name="TextSize">14</float><token name="TextXAlignment">0</token><token name="TextYAlignment">0</token><token name="AutomaticSize">3</token><Color3 name="BackgroundColor3"><R>1</R><G>1</G><B>1</B></Color3><Color3 name="BorderColor3"><R>1</R><G>0.6666666865348816</G><B>0</B></Color3><token name="BorderMode">2</token><int name="BorderSizePixel">0</int><int name="LayoutOrder">2</int><UDim2 name="Position"><XS>0</XS><XO>52</XO><YS>0</YS><YO>0</YO></UDim2><token name="Sink">1</token><UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2><int name="ZIndex">4</int><bool name="AutoLocalize">false</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_CodeTextBox]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="ObjectValue" referent="38"><Properties><Ref name="Value">37</Ref><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SaveChangesTo]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="LocalScript" referent="39"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+if not _G.DynamicThumb then
+	local StudioLiteFolder = game:GetService("ReplicatedStorage"):WaitForChild("StudioLiteFolder")
+	local v_u_1 = require(StudioLiteFolder:WaitForChild("ColorizeSourceModule"))
+	script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	script.Parent.Focused:Connect(function()
+		script.Parent.Text = script.Parent.ContentText
+		script.Parent.CursorPosition = 0
+	end)
+	script.Parent.FocusLost:Connect(function()
+		-- upvalues: (copy) v_u_1
+		task.wait()
+		script.Parent:WaitForChild("SaveChangesTo").Value.Text = script.Parent.ContentText
+		script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	end)
+end]]></ProtectedString><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_ColorizeAndEditLocal]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item></Item><Item class="Attachment" referent="40"><Properties><CoordinateFrame name="CFrame"><X>0</X><Y>2.1707563400268555</Y><Z>0</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[Rings]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="ParticleEmitter" referent="41"><Properties><Vector3 name="Acceleration"><X>0</X><Y>100</Y><Z>0</Z></Vector3><float name="Brightness">5</float><NumberRange name="FlipbookFramerate">20 20</NumberRange><token name="FlipbookLayout">1</token><NumberRange name="Lifetime">1 1</NumberRange><bool name="LockedToPart">true</bool><float name="Rate">15</float><NumberSequence name="Size">0 5.5 0 1 5.5 0 </NumberSequence><NumberRange name="Speed">10 10</NumberRange><Vector2 name="SpreadAngle"><X>720</X><Y>720</Y></Vector2><NumberSequence name="Squash">0 0 0 0.11275000125169754 -0.18032799661159515 0 0.5015810132026672 0.5737709999084473 0 1 1 0 </NumberSequence><Content name="Texture"><url><![CDATA[rbxthumb://type=Asset&id=114938629573111&w=420&h=420]]></url></Content><Content name="TextureContent"><uri><![CDATA[rbxthumb://type=Asset&id=114938629573111&w=420&h=420]]></uri></Content><float name="TimeScale">0.5</float><NumberSequence name="Transparency">0 0 0 0.1471260040998459 0.5687500238418579 0 0.19310300052165985 0.831250011920929 0 0.32873600721359253 0.9937499761581421 0 1 1 0 </NumberSequence><float name="ZOffset">-1</float><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[ParticleEmitter1]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="ParticleEmitter" referent="42"><Properties><float name="Brightness">5</float><float name="Drag">4</float><NumberRange name="FlipbookFramerate">20 20</NumberRange><token name="FlipbookLayout">1</token><NumberRange name="Lifetime">5 5</NumberRange><token name="Orientation">3</token><float name="Rate">200</float><NumberRange name="RotSpeed">-360 360</NumberRange><NumberRange name="Rotation">-180 180</NumberRange><token name="Shape">1</token><NumberSequence name="Size">0 3 0 1 0 0 </NumberSequence><NumberRange name="Speed">50 60</NumberRange><Vector2 name="SpreadAngle"><X>720</X><Y>720</Y></Vector2><NumberSequence name="Squash">0 0 0 0.11275000125169754 -0.18032799661159515 0 0.5015810132026672 0.5737709999084473 0 1 1 0 </NumberSequence><Content name="Texture"><url><![CDATA[rbxthumb://type=Asset&id=127499086465231&w=420&h=420]]></url></Content><Content name="TextureContent"><uri><![CDATA[rbxthumb://type=Asset&id=127499086465231&w=420&h=420]]></uri></Content><float name="TimeScale">0.5</float><NumberSequence name="Transparency">0 0 0 0.1471260040998459 0.5687500238418579 0 0.19310300052165985 0.831250011920929 0 0.32873600721359253 0.9937499761581421 0 1 1 0 </NumberSequence><bool name="WindAffectsDrag">true</bool><float name="ZOffset">-9</float><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[ParticleEmitter1]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="ParticleEmitter" referent="43"><Properties><float name="Brightness">6</float><ColorSequence name="Color">0 1 1 1 0 1 0.6990908980369568 0.6990908980369568 0.6990908980369568 0 </ColorSequence><float name="Drag">1</float><NumberRange name="FlipbookFramerate">20 20</NumberRange><token name="FlipbookLayout">3</token><token name="FlipbookMode">1</token><NumberRange name="Lifetime">2 2</NumberRange><float name="LightEmission">-5</float><token name="Orientation">3</token><NumberRange name="RotSpeed">-10 10</NumberRange><NumberRange name="Rotation">-1000 1000</NumberRange><NumberSequence name="Size">0 22 0 1 22 0 </NumberSequence><NumberRange name="Speed">0.10000000149011612 0.10000000149011612</NumberRange><Vector2 name="SpreadAngle"><X>-1000</X><Y>1000</Y></Vector2><Content name="Texture"><url><![CDATA[rbxassetid://14066311352]]></url></Content><Content name="TextureContent"><uri><![CDATA[rbxassetid://14066311352]]></uri></Content><NumberSequence name="Transparency">0 0 0 1 1 0 </NumberSequence><float name="ZOffset">-10</float><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[ParticleEmitter2]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="ParticleEmitter" referent="44"><Properties><Vector3 name="Acceleration"><X>0</X><Y>100</Y><Z>0</Z></Vector3><float name="Brightness">10</float><float name="Drag">1000</float><NumberRange name="FlipbookFramerate">20 20</NumberRange><token name="FlipbookLayout">1</token><NumberRange name="Lifetime">3 3</NumberRange><bool name="LockedToPart">true</bool><float name="Rate">2</float><token name="Shape">1</token><token name="ShapeInOut">2</token><float name="ShapePartial">0</float><token name="ShapeStyle">1</token><NumberSequence name="Size">0 6 0 1 5.5 0 </NumberSequence><NumberRange name="Speed">0 0</NumberRange><NumberSequence name="Squash">0 0 0 0.11275000125169754 -0.18032799661159515 0 0.5015810132026672 0.5737709999084473 0 1 1 0 </NumberSequence><Content name="Texture"><url><![CDATA[rbxthumb://type=Asset&id=114938629573111&w=420&h=420]]></url></Content><Content name="TextureContent"><uri><![CDATA[rbxthumb://type=Asset&id=114938629573111&w=420&h=420]]></uri></Content><float name="TimeScale">0.5</float><NumberSequence name="Transparency">0 0 0 0.1469999998807907 0.5680000185966492 0 0.19300000369548798 0.8309999704360962 0 0.328000009059906 0.9929999709129333 0 1 1 0 </NumberSequence><float name="ZOffset">4</float><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[ParticleEmitter1]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="ParticleEmitter" referent="45"><Properties><float name="Brightness">6</float><ColorSequence name="Color">0 1 1 1 0 1 0.6990908980369568 0.6990908980369568 0.6990908980369568 0 </ColorSequence><float name="Drag">1</float><NumberRange name="FlipbookFramerate">20 20</NumberRange><token name="FlipbookLayout">3</token><token name="FlipbookMode">1</token><NumberRange name="Lifetime">2 2</NumberRange><float name="LightEmission">-5</float><bool name="LockedToPart">true</bool><token name="Orientation">3</token><NumberRange name="RotSpeed">-10 10</NumberRange><NumberRange name="Rotation">-1000 1000</NumberRange><NumberSequence name="Size">0 22 0 1 22 0 </NumberSequence><NumberRange name="Speed">0.10000000149011612 0.10000000149011612</NumberRange><Vector2 name="SpreadAngle"><X>-1000</X><Y>1000</Y></Vector2><Content name="Texture"><url><![CDATA[rbxassetid://14066311352]]></url></Content><Content name="TextureContent"><uri><![CDATA[rbxassetid://14066311352]]></uri></Content><NumberSequence name="Transparency">0 0 0 1 1 0 </NumberSequence><float name="ZOffset">-4</float><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="ParticleEmitter" referent="46"><Properties><Vector3 name="Acceleration"><X>0</X><Y>100</Y><Z>0</Z></Vector3><float name="Brightness">5</float><NumberRange name="FlipbookFramerate">20 20</NumberRange><token name="FlipbookLayout">1</token><NumberRange name="Lifetime">1 1</NumberRange><bool name="LockedToPart">true</bool><token name="Orientation">3</token><float name="Rate">100</float><NumberRange name="RotSpeed">-360 360</NumberRange><NumberRange name="Rotation">-180 180</NumberRange><NumberSequence name="Size">0 3 0 1 5.5 0 </NumberSequence><NumberRange name="Speed">50 60</NumberRange><Vector2 name="SpreadAngle"><X>720</X><Y>720</Y></Vector2><NumberSequence name="Squash">0 0 0 0.11275000125169754 -0.18032799661159515 0 0.5015810132026672 0.5737709999084473 0 1 1 0 </NumberSequence><Content name="Texture"><url><![CDATA[rbxthumb://type=Asset&id=127499086465231&w=420&h=420]]></url></Content><Content name="TextureContent"><uri><![CDATA[rbxthumb://type=Asset&id=127499086465231&w=420&h=420]]></uri></Content><float name="TimeScale">0.5</float><NumberSequence name="Transparency">0 0 0 0.1471260040998459 0.5687500238418579 0 0.19310300052165985 0.831250011920929 0 0.32873600721359253 0.9937499761581421 0 1 1 0 </NumberSequence><float name="ZOffset">-3</float><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[ParticleEmitter1]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item><Item class="Script" referent="47"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+-- [FilteringEnabled] Server Scripts are IMPOSSIBLE to save]]></ProtectedString><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[PosValue]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="TextBox" referent="48"><Properties><bool name="ClearTextOnFocus">false</bool><Font name="FontFace"><Family><url><![CDATA[rbxasset://fonts/families/Inconsolata.json]]></url></Family><Weight>400</Weight><Style>Normal</Style></Font><bool name="MultiLine">true</bool><Color3 name="PlaceholderColor3"><R>0.6980392336845398</R><G>0.6980392336845398</G><B>0.6980392336845398</B></Color3><bool name="RichText">true</bool><bool name="ShowNativeInput">false</bool><string name="Text"><![CDATA[while task.wait() do
+	script.Parent.CFrame = CFrame.new(Vector3.new(script.Parent.Pos.Value, script.Parent.PosY.Value, script.Parent.PosZ.Value))
+end]]></string><Color3 name="TextColor3"><R>0</R><G>0</G><B>0</B></Color3><float name="TextSize">14</float><token name="TextXAlignment">0</token><token name="TextYAlignment">0</token><token name="AutomaticSize">3</token><Color3 name="BackgroundColor3"><R>1</R><G>1</G><B>1</B></Color3><Color3 name="BorderColor3"><R>1</R><G>0.6666666865348816</G><B>0</B></Color3><token name="BorderMode">2</token><int name="BorderSizePixel">0</int><int name="LayoutOrder">2</int><UDim2 name="Position"><XS>0</XS><XO>52</XO><YS>0</YS><YO>0</YO></UDim2><token name="Sink">1</token><UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2><int name="ZIndex">4</int><bool name="AutoLocalize">false</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_CodeTextBox]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="ObjectValue" referent="49"><Properties><Ref name="Value">48</Ref><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SaveChangesTo]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="LocalScript" referent="50"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+if not _G.DynamicThumb then
+	local StudioLiteFolder = game:GetService("ReplicatedStorage"):WaitForChild("StudioLiteFolder")
+	local v_u_1 = require(StudioLiteFolder:WaitForChild("ColorizeSourceModule"))
+	script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	script.Parent.Focused:Connect(function()
+		script.Parent.Text = script.Parent.ContentText
+		script.Parent.CursorPosition = 0
+	end)
+	script.Parent.FocusLost:Connect(function()
+		-- upvalues: (copy) v_u_1
+		task.wait()
+		script.Parent:WaitForChild("SaveChangesTo").Value.Text = script.Parent.ContentText
+		script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	end)
+end]]></ProtectedString><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_ColorizeAndEditLocal]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item></Item><Item class="Script" referent="51"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+-- [FilteringEnabled] Server Scripts are IMPOSSIBLE to save]]></ProtectedString><bool name="Disabled">true</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[AimScript]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="StringValue" referent="52"><Properties><string name="Value"><![CDATA[No]]></string><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[ZState]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="StringValue" referent="53"><Properties><string name="Value"><![CDATA[No]]></string><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[YState]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="TextBox" referent="54"><Properties><bool name="ClearTextOnFocus">false</bool><Font name="FontFace"><Family><url><![CDATA[rbxasset://fonts/families/Inconsolata.json]]></url></Family><Weight>400</Weight><Style>Normal</Style></Font><bool name="MultiLine">true</bool><Color3 name="PlaceholderColor3"><R>0.6980392336845398</R><G>0.6980392336845398</G><B>0.6980392336845398</B></Color3><bool name="RichText">true</bool><bool name="ShowNativeInput">false</bool><string name="Text"><![CDATA[local char = script.Parent
+local replicatedStorage = game:GetService("ReplicatedStorage")
+local players = game:GetService("Players")
+local targets = {}
+local v1 = Random.new()
+local range = 9999999999999999
+
+	for index, plr in ipairs(players:GetPlayers()) do
+		local character = plr.Character
+		local hum = character:FindFirstChild("Humanoid")
+		local hidden = character:FindFirstChild("Hiding")
+		if character then
+			if character.PrimaryPart ~= nil then
+				local dist = (char.Position - character.PrimaryPart.Position).Magnitude
+				if dist < range then
+					if (hum.Health <= 0) then
+						if #targets > 0 then
+							table.remove(targets,index)
+					    end
+				elseif dist > range then
+					if #targets > 0 then
+						table.remove(targets,index)
+					end
+				end
+					if (hum.Health > 0) then
+						if (hidden.Value == false) then
+							table.insert(targets, character)
+						elseif (hidden.Value == true) then
+							if #targets > 0 then
+								table.remove(targets,index)
+							end
+						end
+					end
+				end
+			end
+			for index, character in ipairs(targets) do
+				if character.PrimaryPart ~= nil then
+				local part = character.HumanoidRootPart
+				if char.Position.Y > part.Position.Y and char.Position.Y < part.Position.Y + 0.999 then
+					script.YState.Value = "No"
+				end
+				if char.Position.Y < part.Position.Y - 1 then
+					script.YState.Value = "MoveUp"
+				end
+				if char.Position.Y > part.Position.Y + 1 then
+					script.YState.Value = "MoveDown"
+				end
+				
+				if char.Position.Z > part.Position.Z and char.Position.Z < part.Position.Z + 0.999 then
+					script.ZState.Value = "No"
+				end
+				if char.Position.Z > part.Position.Z + 1 then
+					script.ZState.Value = "MoveLeft"
+				end
+				if char.Position.Z < part.Position.Z - 1 then
+					script.ZState.Value = "MoveRight"
+				end
+				
+				if char.Position.X > part.Position.X then
+					script.Parent.IsRebounding.Value = false
+				end
+				if char.Position.X < part.Position.X then
+					script.Parent.IsRebounding.Value = true
+				end
+				end
+			end
+		    if #targets <= 0 then
+			    script.ZState.Value = "No"
+			    script.YState.Value = "No"
+				script.Parent.IsRebounding.Value = true
+		    end
+		end
+end
+
+while task.wait() do
+	script.Disabled = true
+	wait()
+	script.Enabled = true
+end]]></string><Color3 name="TextColor3"><R>0</R><G>0</G><B>0</B></Color3><float name="TextSize">14</float><token name="TextXAlignment">0</token><token name="TextYAlignment">0</token><token name="AutomaticSize">3</token><Color3 name="BackgroundColor3"><R>1</R><G>1</G><B>1</B></Color3><Color3 name="BorderColor3"><R>1</R><G>0.6666666865348816</G><B>0</B></Color3><token name="BorderMode">2</token><int name="BorderSizePixel">0</int><int name="LayoutOrder">2</int><UDim2 name="Position"><XS>0</XS><XO>52</XO><YS>0</YS><YO>0</YO></UDim2><token name="Sink">1</token><UDim2 name="Size"><XS>1</XS><XO>0</XO><YS>1</YS><YO>0</YO></UDim2><int name="ZIndex">4</int><bool name="AutoLocalize">false</bool><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_CodeTextBox]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="ObjectValue" referent="55"><Properties><Ref name="Value">54</Ref><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SaveChangesTo]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="LocalScript" referent="56"><Properties><ProtectedString name="Source"><![CDATA[-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw
+
+if not _G.DynamicThumb then
+	local StudioLiteFolder = game:GetService("ReplicatedStorage"):WaitForChild("StudioLiteFolder")
+	local v_u_1 = require(StudioLiteFolder:WaitForChild("ColorizeSourceModule"))
+	script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	script.Parent.Focused:Connect(function()
+		script.Parent.Text = script.Parent.ContentText
+		script.Parent.CursorPosition = 0
+	end)
+	script.Parent.FocusLost:Connect(function()
+		-- upvalues: (copy) v_u_1
+		task.wait()
+		script.Parent:WaitForChild("SaveChangesTo").Value.Text = script.Parent.ContentText
+		script.Parent.Text = v_u_1:ColorizeSource(script.Parent.ContentText, false, true)
+	end)
+end]]></ProtectedString><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[SL_ColorizeAndEditLocal]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item></Item><Item class="Sound" referent="57"><Properties><Content name="AudioContent"><uri><![CDATA[rbxassetid://410645790]]></uri></Content><bool name="Looped">true</bool><float name="PlaybackSpeed">0.10000000149011612</float><bool name="Playing">true</bool><float name="RollOffMaxDistance">200</float><token name="RollOffMode">1</token><Content name="SoundId"><url><![CDATA[rbxassetid://410645790]]></url></Content><double name="TimePosition">7.333</double><float name="Volume">1.5</float><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[PlaySound]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="DistortionSoundEffect" referent="58"><Properties><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="PitchShiftSoundEffect" referent="59"><Properties><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item><Item class="NumberValue" referent="60"><Properties><double name="Value">-158.378</double><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[PosZ]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="NumberValue" referent="61"><Properties><double name="Value">-13.5</double><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[PosY]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="NumberValue" referent="62"><Properties><double name="Value">-273</double><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[Pos]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item><Item class="Part" referent="63"><Properties><token name="shape">1</token><token name="formFactorRaw">1</token><bool name="Anchored">true</bool><token name="BottomSurface">0</token><CoordinateFrame name="CFrame"><X>-20</X><Y>0.09999990463256836</Y><Z>3.5</Z><R00>1</R00><R01>0</R01><R02>0</R02><R10>0</R10><R11>1</R11><R12>0</R12><R20>0</R20><R21>0</R21><R22>1</R22></CoordinateFrame><bool name="CanCollide">false</bool><Color3uint8 name="Color3uint8">4288914085</Color3uint8><string name="MaterialVariantSerialized"></string><token name="TopSurface">0</token><float name="Transparency">1</float><Vector3 name="size"><X>24</X><Y>0.20000004768371582</Y><Z>24.000999450683594</Z></Vector3><BinaryString name="AttributesSerialize">AgAAAAsAAABTTF9BbmNob3JlZAMBDQAAAFNMX0NhbkNvbGxpZGUDAQ==</BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties><Item class="ParticleEmitter" referent="64"><Properties><float name="Brightness">3</float><float name="Drag">1</float><NumberRange name="FlipbookFramerate">20 20</NumberRange><token name="FlipbookLayout">3</token><token name="FlipbookMode">1</token><NumberRange name="Lifetime">2 2</NumberRange><float name="LightEmission">-5</float><token name="Orientation">3</token><float name="Rate">2</float><NumberRange name="Rotation">-180 180</NumberRange><token name="Shape">1</token><float name="ShapePartial">0</float><token name="ShapeStyle">1</token><NumberSequence name="Size">0 35 0 1 0 0 </NumberSequence><NumberRange name="Speed">0.10000000149011612 0.10000000149011612</NumberRange><Content name="Texture"><url><![CDATA[rbxassetid://11941047152]]></url></Content><Content name="TextureContent"><uri><![CDATA[rbxassetid://11941047152]]></uri></Content><NumberSequence name="Transparency">0 0 0 1 1 0 </NumberSequence><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item><Item class="ParticleEmitter" referent="65"><Properties><float name="Brightness">3</float><float name="Drag">1</float><NumberRange name="FlipbookFramerate">20 20</NumberRange><token name="FlipbookLayout">3</token><token name="FlipbookMode">1</token><NumberRange name="Lifetime">2 2</NumberRange><float name="LightEmission">-5</float><bool name="LockedToPart">true</bool><token name="Orientation">3</token><float name="Rate">2</float><NumberRange name="Rotation">-180 180</NumberRange><token name="Shape">1</token><float name="ShapePartial">0</float><token name="ShapeStyle">1</token><NumberSequence name="Size">0 35 0 1 0 0 </NumberSequence><NumberRange name="Speed">0.10000000149011612 0.10000000149011612</NumberRange><Content name="Texture"><url><![CDATA[rbxassetid://11941047152]]></url></Content><Content name="TextureContent"><uri><![CDATA[rbxassetid://11941047152]]></uri></Content><NumberSequence name="Transparency">0 0 0 1 1 0 </NumberSequence><BinaryString name="AttributesSerialize"></BinaryString><bool name="DefinesCapabilities">false</bool><string name="Name"><![CDATA[ParticleEmitter2]]></string><BinaryString name="SerializedOverrides"></BinaryString></Properties></Item></Item></Item><Item class="Script" referent="66"><Properties><string name="Name"><![CDATA[README]]></string><ProtectedString name="Source"><![CDATA[--[[
+		Thank you for using UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw.
+
+		If you didn't save in Binary (rbxl) - it's recommended to save the game right away to take advantage of the binary format & to preserve values of certain properties if you used IgnoreDefaultProperties setting (as they might change in the future).
+		You can do that by going to FILE -> Save to File As -> Make sure File Name ends with .rbxl -> Save
+
+		ServerStorage, ServerScriptService and Server Scripts are IMPOSSIBLE to save because of FilteringEnabled.
+
+		If your player cannot spawn into the game, please move the scripts in StarterPlayer somewhere else or delete them. Then run `game:GetService("Players").CharacterAutoLoads = true`.
+		And use "Play Here" to start game instead of "Play" to spawn your Character where your Camera currently is.
+
+		If the chat system does not work, please use the explorer and delete everything inside the TextChatService/Chat service(s). 
+		Or run `game:GetService("Chat"):ClearAllChildren() game:GetService("TextChatService"):ClearAllChildren()`
+				
+		If Union and MeshPart collisions don't work, run the script below in the Studio Command Bar:
+				
+				
+		local C = game:GetService("CoreGui")
+		local D = Enum.CollisionFidelity.Default
+				
+		for _, v in game:GetDescendants() do
+			if v:IsA("TriangleMeshPart") and not v:IsDescendantOf(C) then
+				v.CollisionFidelity = D
+			end
+		end
+		print("Done")
+				
+		If you can't move the Camera, run this script in the Studio Command Bar:
+			
+		workspace.CurrentCamera.CameraType = Enum.CameraType.Fixed
+		
+		Or Destroy the Camera.
+
+		This file was generated with the following settings:
+		{"SaveBytecode":false,"Callback":false,"ShowStatus":true,"IgnoreDefaultPlayerScripts":true,"NilInstancesFixes":{"BaseWrap":null,"Animator":null,"Attachment":null,"PackageLink":null,"AdPortal":null},"IgnoreList":["CoreGui","CorePackages"],"__DEBUG_MODE":false,"KillAllScripts":true,"DecompileJobless":false,"IgnoreNotArchivable":true,"RemovePlayerCharacters":true,"Object":null,"DecompileIgnore":["TextChatService",null,null,null,null,null,null],"IgnoreSpecialProperties":false,"TreatUnionsAsParts":false,"IsModel":false,"NilInstances":false,"ExtraInstances":[],"noscripts":false,"ReadMe":true,"OptionsAliases":{"SavePlayers":"IsolatePlayers","IgnoreArchivable":"IgnoreNotArchivable","DecompileTimeout":"timeout","SaveNonCreatable":"SaveNotCreatable","InstancesBlacklist":"IgnoreList","IsolatePlayerGui":"IsolateLocalPlayer","FileName":"FilePath","IgnoreDefaultProps":"IgnoreDefaultProperties"},"scriptcache":true,"SharedStringOverwrite":false,"AlternativeWritefile":true,"mode":"invalidmode","SaveCacheInterval":56320,"IgnoreSharedStrings":true,"IsolatePlayers":false,"NotCreatableFixes":["","AdvancedDragger","AnimationTrack","Dragger","Player","PlayerGui","PlayerMouse","PlayerMouse","PlayerScripts","ScreenshotHud","StudioData","TextChatMessage","TextSource","TouchTransmitter","Translator"],"timeout":10,"IgnoreDefaultProperties":true,"Anonymous":false,"IsolateStarterPlayer":false,"IsolateLocalPlayerCharacter":false,"IgnorePropertiesOfNotScriptsOnScriptsMode":false,"AvoidFileOverwrite":true,"SaveNotCreatable":false,"IsolateLocalPlayer":false,"FilePath":false,"AntiIdle":true,"ShutdownWhenDone":false,"SafeMode":true,"IgnoreProperties":[]}
+
+		Elapsed time: 7.783085464965552 Date (UTC): 20 December 2026 15:38:44 PlaceId: 10959918411 PlaceVersion: 912 Client Version: 2.749.1427 Executor: Arceus X 2.4.5
+]]]]></ProtectedString></Properties></Item></roblox><!-- Saved by UniversalSynSaveInstance (Join to Copy Games) https://discord.gg/wx4ThpAsmw -->
